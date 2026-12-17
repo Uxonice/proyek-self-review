@@ -1,0 +1,18 @@
+{
+  "name": "proyek-self-review",
+  "version": "1.0.0",
+  "description": "Proyek Node.js untuk Latihan Pair Review serta Tugas 2 Self-Review dan Refactoring (Minggu 14 Standarisasi Coding)",
+  "main": "src/index.js",
+  "scripts": {
+    "lint": "eslint src/",
+    "format:check": "prettier --check \"src/**/*.js\" \"tests/**/*.js\"",
+    "format": "prettier --write \"src/**/*.js\" \"tests/**/*.js\"",
+    "test": "node --test tests/app.test.js"
+  },
+  "author": "Ahmad Naufal Yusriyan <gulingsate3@gmail.com>",
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "9.39.1",
+    "prettier": "3.10.3"
+  }
+}
