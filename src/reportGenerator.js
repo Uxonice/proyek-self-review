@@ -1,61 +1,69 @@
-var cfg = require('./config');
+const {
+  STORE_NAME,
+  TAX_RATE,
+  HIGH_VALUE_ORDER_THRESHOLD,
+  GOLD_REVENUE_THRESHOLD,
+  SILVER_REVENUE_THRESHOLD,
+} = require('./config');
 
-// Generator ringkasan laporan penjualan (baseline sebelum refactoring)
+/**
+ * Menentukan kategori tier pendapatan toko berdasarkan total omzet.
+ * @param {number} totalRevenue - Total pendapatan penjualan.
+ * @returns {string} Label tier (GOLD, SILVER, atau BRONZE).
+ */
+function classifyRevenueTier(totalRevenue) {
+  if (totalRevenue >= GOLD_REVENUE_THRESHOLD) {
+    return 'GOLD';
+  }
+  if (totalRevenue >= SILVER_REVENUE_THRESHOLD) {
+    return 'SILVER';
+  }
+  return 'BRONZE';
+}
+
+/**
+ * Menghasilkan ringkasan laporan penjualan termasuk omzet, pajak, rata-rata, dan tier.
+ * @param {Array<{ok: boolean, subtotal: number, tax?: number, total: number, status: string}>} orders
+ * @returns {object} Objek ringkasan penjualan terstruktur.
+ */
 function generateSalesSummary(orders) {
-  var total_rev = 0;
-  var total_tax = 0;
-  var confirmed_cnt = 0;
-  var high_val_cnt = 0;
-  console.log("Generating report for", cfg.store_name);
-
-  if (!orders || orders.length == 0) {
+  if (!Array.isArray(orders) || orders.length === 0) {
     return {
-      store: cfg.store_name,
+      store: STORE_NAME,
       count: 0,
       revenue: 0,
       tax: 0,
       average: 0,
       confirmedCount: 0,
       highValueCount: 0,
-      tier: "NONE"
+      tier: 'NONE',
     };
   }
 
-  for (var i = 0; i < orders.length; i++) {
-    var o = orders[i];
-    if (o && o.ok == true) {
-      total_rev = total_rev + o.total;
-      total_tax = total_tax + (o.tax != null ? o.tax : Math.round(o.subtotal * 0.11));
-      if (o.status == "CONFIRMED") {
-        confirmed_cnt++;
-      }
-      if (o.total >= 1000000) {
-        high_val_cnt++;
-      }
-    }
-  }
-
-  var avg_val = Math.round(total_rev / orders.length);
-  var tier_label = "BRONZE";
-  if (total_rev >= 5000000) {
-    tier_label = "GOLD";
-  } else if (total_rev >= 1000000) {
-    tier_label = "SILVER";
-  }
-
-  // console.log("Debug average:", avg_val);
-  console.log("Report done, total_rev =", total_rev);
+  const validOrders = orders.filter((order) => order && order.ok === true);
+  const totalRevenue = validOrders.reduce((sum, order) => sum + order.total, 0);
+  const totalTax = validOrders.reduce((sum, order) => {
+    const orderTax =
+      order.tax !== undefined && order.tax !== null
+        ? order.tax
+        : Math.round(order.subtotal * TAX_RATE);
+    return sum + orderTax;
+  }, 0);
+  const confirmedCount = validOrders.filter((order) => order.status === 'CONFIRMED').length;
+  const highValueCount = validOrders.filter(
+    (order) => order.total >= HIGH_VALUE_ORDER_THRESHOLD,
+  ).length;
 
   return {
-    store: cfg.store_name,
+    store: STORE_NAME,
     count: orders.length,
-    revenue: total_rev,
-    tax: total_tax,
-    average: avg_val,
-    confirmedCount: confirmed_cnt,
-    highValueCount: high_val_cnt,
-    tier: tier_label
+    revenue: totalRevenue,
+    tax: totalTax,
+    average: Math.round(totalRevenue / orders.length),
+    confirmedCount,
+    highValueCount,
+    tier: classifyRevenueTier(totalRevenue),
   };
 }
 
-module.exports = { generateSalesSummary: generateSalesSummary };
+module.exports = { generateSalesSummary, classifyRevenueTier };

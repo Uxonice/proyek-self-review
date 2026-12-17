@@ -1,64 +1,94 @@
-var cfg = require('./config');
+const {
+  TAX_RATE,
+  VIP_DISCOUNT_RATE,
+  BULK_DISCOUNT_RATE,
+  COUPON_DISCOUNT_RATE,
+  BULK_ORDER_THRESHOLD,
+  FREE_SHIPPING_THRESHOLD,
+  DEFAULT_SHIPPING_COST,
+  VALID_COUPON_CODE,
+} = require('./config');
 
-// Fungsi ini memproses pesanan dan menghitung total harga
-function processOrder(usr, arr, cpn, is_vip) {
-  var t = 0;
-  var d = 0;
-  var ship = 15000;
-  var unusedFlag = true;
-  // var oldTax = 0.10;
-  // console.log("old calculation removed");
-  console.log("Processing order for", usr ? usr.name : "guest");
+/**
+ * Menghitung subtotal pesanan dari item yang memiliki harga dan kuantitas valid.
+ * @param {Array<{p: number, q: number}>} items - Daftar item belanja.
+ * @returns {number} Nilai subtotal pesanan.
+ */
+function calculateSubtotal(items) {
+  return items.reduce((sum, item) => {
+    const isValidItem = item && item.p > 0 && item.q > 0;
+    return isValidItem ? sum + item.p * item.q : sum;
+  }, 0);
+}
 
-  if (!arr || arr.length == 0) {
-    return { ok: false, msg: "empty", total: 0 };
+/**
+ * Menghitung besaran diskon berdasarkan status VIP, ambang belanja, atau kupon.
+ * @param {number} subtotal - Subtotal pesanan.
+ * @param {string} couponCode - Kode kupon promo.
+ * @param {boolean} isVip - Penanda apakah pelanggan berstatus VIP.
+ * @returns {number} Nilai diskon yang diterapkan.
+ */
+function calculateDiscount(subtotal, couponCode, isVip) {
+  if (isVip === true) {
+    return subtotal * VIP_DISCOUNT_RATE;
+  }
+  if (subtotal >= BULK_ORDER_THRESHOLD) {
+    return subtotal * BULK_DISCOUNT_RATE;
+  }
+  if (couponCode === VALID_COUPON_CODE) {
+    return subtotal * COUPON_DISCOUNT_RATE;
+  }
+  return 0;
+}
+
+/**
+ * Menentukan status pesanan berdasarkan total pembayaran dan verifikasi akun.
+ * @param {number} grandTotal - Total akhir pesanan.
+ * @param {{name?: string, verified?: boolean}|null} customer - Data pelanggan.
+ * @returns {string} Status pesanan (CONFIRMED, REVIEW, atau PENDING).
+ */
+function determineOrderStatus(grandTotal, customer) {
+  if (grandTotal <= 0) {
+    return 'PENDING';
+  }
+  return customer && customer.verified === true ? 'CONFIRMED' : 'REVIEW';
+}
+
+/**
+ * Memproses pesanan pelanggan termasuk diskon, biaya kirim, PPN 11%, dan status akhir.
+ * @param {{name?: string, verified?: boolean}|null} customer - Data pelanggan.
+ * @param {Array<{p: number, q: number}>} items - Daftar item pesanan.
+ * @param {string} couponCode - Kode kupon opsional.
+ * @param {boolean} isVip - Penanda keanggotaan VIP.
+ * @returns {object} Ringkasan hasil pemrosesan pesanan.
+ */
+function processOrder(customer, items, couponCode, isVip) {
+  if (!Array.isArray(items) || items.length === 0) {
+    return { ok: false, msg: 'empty', total: 0 };
   }
 
-  for (var i = 0; i < arr.length; i++) {
-    var it = arr[i];
-    if (it.p > 0 && it.q > 0) {
-      t = t + it.p * it.q;
-    }
-  }
-
-  if (is_vip == true) {
-    d = t * 0.15;
-  } else if (t >= 500000) {
-    d = t * 0.1;
-  } else if (cpn == "HEMAT5") {
-    d = t * 0.05;
-  }
-
-  var after_disc = t - d;
-  if (after_disc >= 300000) {
-    ship = 0;
-  }
-
-  var tax_val = Math.round(after_disc * 0.11);
-  var grand_total = Math.round(after_disc + tax_val + ship);
-
-  var auth_hdr = "Bearer " + cfg.API_SECRET;
-  console.log("Final total:", grand_total, "Auth len:", auth_hdr.length);
-
-  var status_str = "PENDING";
-  if (grand_total > 0) {
-    if (usr && usr.verified == true) {
-      status_str = "CONFIRMED";
-    } else {
-      status_str = "REVIEW";
-    }
-  }
+  const subtotal = calculateSubtotal(items);
+  const discount = calculateDiscount(subtotal, couponCode, isVip);
+  const discountedAmount = subtotal - discount;
+  const shippingCost = discountedAmount >= FREE_SHIPPING_THRESHOLD ? 0 : DEFAULT_SHIPPING_COST;
+  const taxAmount = Math.round(discountedAmount * TAX_RATE);
+  const grandTotal = Math.round(discountedAmount + taxAmount + shippingCost);
 
   return {
     ok: true,
-    customer: usr ? usr.name : "Guest",
-    subtotal: t,
-    discount: Math.round(d),
-    tax: tax_val,
-    shipping: ship,
-    total: grand_total,
-    status: status_str
+    customer: customer && customer.name ? customer.name : 'Guest',
+    subtotal,
+    discount: Math.round(discount),
+    tax: taxAmount,
+    shipping: shippingCost,
+    total: grandTotal,
+    status: determineOrderStatus(grandTotal, customer),
   };
 }
 
-module.exports = { processOrder: processOrder };
+module.exports = {
+  processOrder,
+  calculateSubtotal,
+  calculateDiscount,
+  determineOrderStatus,
+};
