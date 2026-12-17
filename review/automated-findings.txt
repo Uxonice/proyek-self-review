@@ -1,0 +1,153 @@
+=== BASELINE AUTOMATED REVIEW (BEFORE REFACTORING) ===
+
+--- ESLINT (src/) ---
+
+> proyek-self-review@1.0.0 lint
+> eslint src/
+
+
+D:\Kuliah\Semester 3\Standarisasi Coding\Tugas Mata Kuliah Standarisasi Coding\Projek\Projek Minggu 14\02_Tugas2_SelfReview\proyek-self-review\src\config.js
+  2:1   error  Unexpected var, use let or const instead      no-var
+  3:1   error  Unexpected var, use let or const instead      no-var
+  3:5   error  Identifier 'store_name' is not in camel case  camelcase
+  7:3   error  Identifier 'store_name' is not in camel case  camelcase
+  7:15  error  Identifier 'store_name' is not in camel case  camelcase
+
+D:\Kuliah\Semester 3\Standarisasi Coding\Tugas Mata Kuliah Standarisasi Coding\Projek\Projek Minggu 14\02_Tugas2_SelfReview\proyek-self-review\src\inventoryManager.js
+   2:1   warning  Function 'updateStockBatch' has too many lines (55). Maximum allowed is 50  max-lines-per-function
+   2:1   warning  Function 'updateStockBatch' has a complexity of 11. Maximum allowed is 10   complexity
+   3:3   error    Unexpected var, use let or const instead                                    no-var
+   4:3   error    Unexpected var, use let or const instead                                    no-var
+   4:7   error    Identifier 'low_list' is not in camel case                                  camelcase
+   5:3   error    Unexpected var, use let or const instead                                    no-var
+   5:7   error    Identifier 'err_list' is not in camel case                                  camelcase
+   6:3   warning  Unexpected console statement                                                no-console
+  12:8   error    Unexpected var, use let or const instead                                    no-var
+  13:5   error    Unexpected var, use let or const instead                                    no-var
+  14:5   error    Unexpected var, use let or const instead                                    no-var
+  15:10  error    Unexpected var, use let or const instead                                    no-var
+  16:21  error    Expected '===' and instead saw '=='                                         eqeqeq
+  18:9   error    Unexpected var, use let or const instead                                    no-var
+  18:13  error    Identifier 'next_qty' is not in camel case                                  camelcase
+  19:13  error    Identifier 'next_qty' is not in camel case                                  camelcase
+  20:11  error    Identifier 'err_list' is not in camel case                                  camelcase
+  21:20  error    Identifier 'next_qty' is not in camel case                                  camelcase
+  25:24  error    Identifier 'next_qty' is not in camel case                                  camelcase
+  30:11  error    Identifier 'low_list' is not in camel case                                  camelcase
+  34:15  error    Expected '===' and instead saw '=='                                         eqeqeq
+  35:7   error    Identifier 'err_list' is not in camel case                                  camelcase
+  40:3   warning  Unexpected console statement                                                no-console
+  42:3   error    Unexpected var, use let or const instead                                    no-var
+  42:7   error    Identifier 'summary_obj' is not in camel case                               camelcase
+  44:15  error    Identifier 'low_list' is not in camel case                                  camelcase
+  45:13  error    Identifier 'err_list' is not in camel case                                  camelcase
+  49:7   error    Identifier 'err_list' is not in camel case                                  camelcase
+  50:5   error    Identifier 'summary_obj' is not in camel case                               camelcase
+  52:5   error    Identifier 'summary_obj' is not in camel case                               camelcase
+  55:10  error    Identifier 'summary_obj' is not in camel case                               camelcase
+
+D:\Kuliah\Semester 3\Standarisasi Coding\Tugas Mata Kuliah Standarisasi Coding\Projek\Projek Minggu 14\02_Tugas2_SelfReview\proyek-self-review\src\orderProcessor.js
+   1:1   error    Unexpected var, use let or const instead                                no-var
+   4:1   warning  Function 'processOrder' has too many lines (59). Maximum allowed is 50  max-lines-per-function
+   4:1   warning  Function 'processOrder' has a complexity of 15. Maximum allowed is 10   complexity
+   4:38  error    Identifier 'is_vip' is not in camel case                                camelcase
+   5:3   error    Unexpected var, use let or const instead                                no-var
+   6:3   error    Unexpected var, use let or const instead                                no-var
+   7:3   error    Unexpected var, use let or const instead                                no-var
+   8:3   error    Unexpected var, use let or const instead                                no-var
+   8:7   error    'unusedFlag' is assigned a value but never used                         no-unused-vars
+  11:3   warning  Unexpected console statement                                            no-console
+  13:26  error    Expected '===' and instead saw '=='                                     eqeqeq
+  17:8   error    Unexpected var, use let or const instead                                no-var
+  18:5   error    Unexpected var, use let or const instead                                no-var
+  24:7   error    Identifier 'is_vip' is not in camel case                                camelcase
+  24:14  error    Expected '===' and instead saw '=='                                     eqeqeq
+  28:18  error    Expected '===' and instead saw '=='                                     eqeqeq
+  32:3   error    Unexpected var, use let or const instead                                no-var
+  32:7   error    Identifier 'after_disc' is not in camel case                            camelcase
+  33:7   error    Identifier 'after_disc' is not in camel case                            camelcase
+  37:3   error    Unexpected var, use let or const instead                                no-var
+  37:7   error    Identifier 'tax_val' is not in camel case                               camelcase
+  37:28  error    Identifier 'after_disc' is not in camel case                            camelcase
+  38:3   error    Unexpected var, use let or const instead                                no-var
+  38:7   error    Identifier 'grand_total' is not in camel case                           camelcase
+  38:32  error    Identifier 'after_disc' is not in camel case                            camelcase
+  38:45  error    Identifier 'tax_val' is not in camel case                               camelcase
+  40:3   error    Unexpected var, use let or const instead                                no-var
+  40:7   error    Identifier 'auth_hdr' is not in camel case                              camelcase
+  41:3   warning  Unexpected console statement                                            no-console
+  41:57  error    Identifier 'auth_hdr' is not in camel case                              camelcase
+  43:3   error    Unexpected var, use let or const instead                                no-var
+  43:7   error    Identifier 'status_str' is not in camel case                            camelcase
+  44:7   error    Identifier 'grand_total' is not in camel case                           camelcase
+  45:29  error    Expected '===' and instead saw '=='                                     eqeqeq
+  46:7   error    Identifier 'status_str' is not in camel case                            camelcase
+  48:7   error    Identifier 'status_str' is not in camel case                            camelcase
+  57:10  error    Identifier 'tax_val' is not in camel case                               camelcase
+  59:12  error    Identifier 'grand_total' is not in camel case                           camelcase
+  60:13  error    Identifier 'status_str' is not in camel case                            camelcase
+
+D:\Kuliah\Semester 3\Standarisasi Coding\Tugas Mata Kuliah Standarisasi Coding\Projek\Projek Minggu 14\02_Tugas2_SelfReview\proyek-self-review\src\reportGenerator.js
+   1:1   error    Unexpected var, use let or const instead                                        no-var
+   4:1   warning  Function 'generateSalesSummary' has too many lines (56). Maximum allowed is 50  max-lines-per-function
+   4:1   warning  Function 'generateSalesSummary' has a complexity of 11. Maximum allowed is 10   complexity
+   5:3   error    Unexpected var, use let or const instead                                        no-var
+   5:7   error    Identifier 'total_rev' is not in camel case                                     camelcase
+   6:3   error    Unexpected var, use let or const instead                                        no-var
+   6:7   error    Identifier 'total_tax' is not in camel case                                     camelcase
+   7:3   error    Unexpected var, use let or const instead                                        no-var
+   7:7   error    Identifier 'confirmed_cnt' is not in camel case                                 camelcase
+   8:3   error    Unexpected var, use let or const instead                                        no-var
+   8:7   error    Identifier 'high_val_cnt' is not in camel case                                  camelcase
+   9:3   warning  Unexpected console statement                                                    no-console
+  11:32  error    Expected '===' and instead saw '=='                                             eqeqeq
+  24:8   error    Unexpected var, use let or const instead                                        no-var
+  25:5   error    Unexpected var, use let or const instead                                        no-var
+  26:19  error    Expected '===' and instead saw '=='                                             eqeqeq
+  27:7   error    Identifier 'total_rev' is not in camel case                                     camelcase
+  27:19  error    Identifier 'total_rev' is not in camel case                                     camelcase
+  28:7   error    Identifier 'total_tax' is not in camel case                                     camelcase
+  28:19  error    Identifier 'total_tax' is not in camel case                                     camelcase
+  28:38  error    Expected '!==' and instead saw '!='                                             eqeqeq
+  29:20  error    Expected '===' and instead saw '=='                                             eqeqeq
+  30:9   error    Identifier 'confirmed_cnt' is not in camel case                                 camelcase
+  33:9   error    Identifier 'high_val_cnt' is not in camel case                                  camelcase
+  38:3   error    Unexpected var, use let or const instead                                        no-var
+  38:7   error    Identifier 'avg_val' is not in camel case                                       camelcase
+  38:28  error    Identifier 'total_rev' is not in camel case                                     camelcase
+  39:3   error    Unexpected var, use let or const instead                                        no-var
+  39:7   error    Identifier 'tier_label' is not in camel case                                    camelcase
+  40:7   error    Identifier 'total_rev' is not in camel case                                     camelcase
+  41:5   error    Identifier 'tier_label' is not in camel case                                    camelcase
+  42:14  error    Identifier 'total_rev' is not in camel case                                     camelcase
+  43:5   error    Identifier 'tier_label' is not in camel case                                    camelcase
+  47:3   warning  Unexpected console statement                                                    no-console
+  52:14  error    Identifier 'total_rev' is not in camel case                                     camelcase
+  53:10  error    Identifier 'total_tax' is not in camel case                                     camelcase
+  54:14  error    Identifier 'avg_val' is not in camel case                                       camelcase
+  55:21  error    Identifier 'confirmed_cnt' is not in camel case                                 camelcase
+  56:21  error    Identifier 'high_val_cnt' is not in camel case                                  camelcase
+  57:11  error    Identifier 'tier_label' is not in camel case                                    camelcase
+
+✖ 115 problems (103 errors, 12 warnings)
+  32 errors and 0 warnings potentially fixable with the `--fix` option.
+
+
+--- PRETTIER CHECK ---
+
+> proyek-self-review@1.0.0 format:check
+> prettier --check "src/**/*.js" "tests/**/*.js"
+
+Checking formatting...
+node.exe : [[33mwarn[39m] src/config.js
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([[33mwarn[39m] src/config.js:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[[33mwarn[39m] src/inventoryManager.js
+[[33mwarn[39m] src/orderProcessor.js
+[[33mwarn[39m] src/reportGenerator.js
+[[33mwarn[39m] tests/app.test.js
+[[33mwarn[39m] Code style issues found in 5 files. Run Prettier with --write to fix.
